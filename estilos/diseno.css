@@ -1,0 +1,70 @@
+diseno-app {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.encabezado-app {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  background: rgba(7,7,15,.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--borde);
+  z-index: 100;
+  gap: 12px;
+}
+
+.logotipo {
+  font-family: var(--fuente-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .15em;
+  color: var(--indigo);
+  text-transform: uppercase;
+}
+.logotipo span { color: var(--rosa); }
+
+.titulo-curso {
+  font-size: 12px;
+  color: var(--texto-secundario);
+  padding-left: 12px;
+  border-left: 1px solid var(--borde);
+}
+
+.panel-izquierdo {
+  width: 380px;
+  min-width: 320px;
+  height: 100vh;
+  padding-top: 52px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--borde);
+  background: var(--fondo-superficie);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.panel-izquierdo-interior {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 16px 12px 24px;
+}
+
+.panel-derecho {
+  flex: 1;
+  height: 100vh;
+  padding-top: 52px;
+  overflow-y: auto;
+  background: var(--fondo-base);
+}
+
+@media (max-width: 768px) {
+  diseno-app { flex-direction: column; }
+  .panel-izquierdo { width:100%; height:260px; min-width:unset; border-right:none; border-bottom:1px solid var(--borde); }
+  .panel-derecho   { height:calc(100vh - 312px); }
+}

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Plataforma de aprendizaje interactiva con mapa de habilidades estilo skill tree RPG futurista." />
+  <title>SkillTree — Desarrollo Web Moderno</title>
+
+  <!-- Global styles -->
+  <link rel="stylesheet" href="styles/global.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/skill-map.css" />
+  <link rel="stylesheet" href="styles/content-viewer.css" />
+
+  <!-- Favicon inline -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%236366f1'/><text y='22' x='5' font-size='18' font-family='monospace' fill='white'>ST</text></svg>" />
+
+  <style>
+    /* Scan-line overlay for the futuristic feel */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,.04) 2px,
+        rgba(0,0,0,.04) 4px
+      );
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* Ambient corner glow */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -200px; right: -200px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(99,102,241,.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Loading splash */
+    #splash {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-base);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      gap: 20px;
+      transition: opacity .5s ease, visibility .5s ease;
+    }
+    #splash.hidden { opacity: 0; visibility: hidden; }
+
+    .splash-logo {
+      font-family: 'Orbitron', monospace;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: .2em;
+      color: var(--indigo);
+    }
+    .splash-logo span { color: var(--pink); }
+
+    .splash-bar {
+      width: 160px;
+      height: 2px;
+      background: var(--border);
+      border-radius: 1px;
+      overflow: hidden;
+      position: relative;
+    }
+    .splash-bar::after {
+      content: '';
+      position: absolute;
+      left: -100%;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--indigo), var(--pink));
+      animation: load-bar .8s ease forwards;
+    }
+    @keyframes load-bar {
+      from { left: -100%; }
+      to   { left: 0%; }
+    }
+
+    .splash-sub {
+      font-family: 'Orbitron', monospace;
+      font-size: 9px;
+      letter-spacing: .3em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* Node entrance animation */
+    @keyframes node-in {
+      from { opacity: 0; transform: scale(.7) translateY(8px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    skill-node {
+      animation: node-in .4s cubic-bezier(.34,1.56,.64,1) both;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading splash -->
+  <div id="splash">
+    <div class="splash-logo">Skill<span>Tree</span></div>
+    <div class="splash-bar"></div>
+    <div class="splash-sub">Cargando mapa de habilidades…</div>
+  </div>
+
+  <!-- Root component -->
+  <app-layout></app-layout>
+
+  <!-- Bootstrap -->
+  <script type="module">
+    import './components/app-layout.js';
+
+    // Stagger node entrance animations
+    function staggerNodes() {
+      document.querySelectorAll('skill-node').forEach((node, i) => {
+        node.style.animationDelay = `${i * 55}ms`;
+      });
+    }
+
+    // Hide splash after components render
+    window.addEventListener('load', () => {
+      requestAnimationFrame(() => {
+        staggerNodes();
+        setTimeout(() => {
+          document.getElementById('splash').classList.add('hidden');
+        }, 900);
+      });
+    });
+  </script>
+</body>
+</html>

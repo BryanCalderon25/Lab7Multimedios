@@ -1,0 +1,183 @@
+/* ── Phase Header ──────────────────────────────────────── */
+.phase-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 4px 10px;
+}
+
+.phase-dot {
+  width: 8px; height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.phase-label {
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.phase-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border) 0%, transparent 100%);
+}
+
+/* ── Skill Map Container ───────────────────────────────── */
+.skill-map-area {
+  position: relative;
+  margin: 0 auto;
+}
+
+.skill-map-svg {
+  position: absolute;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.skill-map-nodes {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Skill Node ────────────────────────────────────────── */
+skill-node {
+  position: absolute;
+  display: block;
+  cursor: pointer;
+  outline: none;
+}
+
+.node-box {
+  width: 68px; height: 68px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  position: relative;
+  transition:
+    border-color var(--transition),
+    background var(--transition),
+    box-shadow var(--transition),
+    transform var(--transition);
+  overflow: hidden;
+}
+
+/* Corner accents */
+.node-box::before,
+.node-box::after {
+  content: '';
+  position: absolute;
+  width: 6px; height: 6px;
+  border-color: inherit;
+  border-style: solid;
+}
+.node-box::before { top: 4px; left: 4px; border-width: 1.5px 0 0 1.5px; }
+.node-box::after  { bottom: 4px; right: 4px; border-width: 0 1.5px 1.5px 0; }
+
+.node-icon {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: .05em;
+  line-height: 1;
+}
+
+.node-title {
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  text-align: center;
+  line-height: 1.2;
+  max-width: 56px;
+  transition: color var(--transition);
+}
+
+.node-pip {
+  position: absolute;
+  top: 4px; right: 4px;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+/* ── Node Status Variants ──────────────────────────────── */
+
+/* locked */
+skill-node[data-status="locked"] .node-box {
+  background: var(--bg-surface);
+  opacity: .5;
+  cursor: not-allowed;
+}
+skill-node[data-status="locked"] .node-icon { color: var(--text-muted); }
+
+/* unlocked */
+skill-node[data-status="unlocked"] .node-box { cursor: pointer; }
+skill-node[data-status="unlocked"] .node-icon { color: var(--text-secondary); }
+
+/* active */
+skill-node[data-status="active"] .node-box {
+  border-color: var(--indigo);
+  background: rgba(99,102,241,.08);
+}
+skill-node[data-status="active"] .node-icon { color: var(--indigo); }
+skill-node[data-status="active"] .node-pip { background: var(--indigo); }
+skill-node[data-status="active"] .node-title { color: var(--indigo); }
+
+/* completed */
+skill-node[data-status="completed"] .node-box {
+  border-color: rgba(6,182,212,.6);
+  background: rgba(6,182,212,.06);
+}
+skill-node[data-status="completed"] .node-icon { color: var(--cyan); }
+skill-node[data-status="completed"] .node-pip { background: var(--cyan); }
+
+/* selected */
+skill-node.is-selected .node-box {
+  border-color: var(--pink) !important;
+  background: rgba(236,72,153,.1) !important;
+  box-shadow: var(--glow-pink), inset 0 0 20px rgba(236,72,153,.05) !important;
+  transform: scale(1.06) !important;
+}
+skill-node.is-selected .node-icon { color: var(--pink) !important; }
+skill-node.is-selected .node-title { color: var(--pink) !important; }
+
+/* hover (non-locked) */
+skill-node:not([data-status="locked"]):hover .node-box {
+  border-color: var(--indigo);
+  box-shadow: var(--glow-indigo);
+  transform: scale(1.04);
+  background: rgba(99,102,241,.1);
+}
+skill-node:not([data-status="locked"]):hover .node-title { color: var(--text-primary); }
+
+/* Phase color overrides via data-phase */
+skill-node[data-phase="phase-2"][data-status="active"] .node-box { border-color: var(--pink); background: rgba(236,72,153,.08); }
+skill-node[data-phase="phase-2"][data-status="active"] .node-icon { color: var(--pink); }
+skill-node[data-phase="phase-2"][data-status="active"] .node-pip  { background: var(--pink); }
+skill-node[data-phase="phase-3"][data-status="active"] .node-box { border-color: var(--cyan); background: rgba(6,182,212,.08); }
+skill-node[data-phase="phase-3"][data-status="active"] .node-icon { color: var(--cyan); }
+
+/* ── SVG Connections ───────────────────────────────────── */
+.conn-line {
+  stroke: var(--border);
+  stroke-width: 1.5;
+  fill: none;
+  transition: stroke .3s;
+}
+.conn-line.active {
+  stroke: rgba(99,102,241,.55);
+  stroke-dasharray: none;
+}
+.conn-line.completed { stroke: rgba(6,182,212,.45); }
