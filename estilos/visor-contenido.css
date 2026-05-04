@@ -1,0 +1,99 @@
+/* Estado vacío */
+.contenido-vacio {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  height:calc(100vh - 52px); gap:16px; color:var(--texto-secundario); text-align:center; padding:40px;
+}
+.icono-vacio { font-size:48px; opacity:.3; filter:grayscale(1); }
+.contenido-vacio h2 {
+  font-family:var(--fuente-display); font-size:14px;
+  letter-spacing:.15em; color:var(--texto-apagado); text-transform:uppercase;
+}
+
+/* Contenedor principal */
+.contenedor-contenido { padding:28px 32px 48px; max-width:900px; }
+
+/* Encabezado del tema */
+.encabezado-tema { margin-bottom:24px; }
+.insignia-fase-tema {
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:10px; font-weight:600; letter-spacing:.15em; text-transform:uppercase;
+  padding:3px 10px; border-radius:2px; margin-bottom:10px; border:1px solid currentColor;
+}
+.titulo-tema {
+  font-family:var(--fuente-display); font-size:22px; font-weight:700;
+  letter-spacing:.06em; line-height:1.2; margin-bottom:8px;
+}
+.descripcion-tema { font-size:14px; color:var(--texto-secundario); max-width:640px; line-height:1.7; }
+
+/* Divisor */
+.divisor-contenido { height:1px; background:linear-gradient(90deg,var(--borde) 0%,transparent 80%); margin:24px 0; }
+
+/* Etiqueta de sección */
+.etiqueta-seccion {
+  font-family:var(--fuente-display); font-size:9px; font-weight:700;
+  letter-spacing:.2em; text-transform:uppercase; color:var(--texto-apagado); margin-bottom:12px;
+}
+
+/* Reproductor */
+.contenedor-video {
+  position:relative; width:100%; aspect-ratio:16/9;
+  background:#000; border-radius:var(--radio-md); overflow:hidden;
+  border:1px solid var(--borde); box-shadow:0 4px 40px rgba(0,0,0,.5);
+}
+.contenedor-video iframe { position:absolute; inset:0; width:100%; height:100%; border:none; }
+
+.barra-titulo-video { display:flex; align-items:center; gap:8px; margin:10px 0 20px; }
+.icono-titulo-video { color:var(--texto-apagado); font-size:12px; }
+.barra-titulo-video span { font-size:12px; color:var(--texto-secundario); font-weight:500; }
+
+/* Cuadrícula de destacados */
+.cuadricula-destacados {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:8px; margin-bottom:24px;
+}
+.elemento-destacado {
+  display:flex; align-items:center; gap:10px;
+  padding:8px 12px; background:var(--fondo-tarjeta);
+  border:1px solid var(--borde); border-radius:var(--radio-sm);
+  cursor:pointer;
+  transition:border-color var(--transicion), background var(--transicion), box-shadow var(--transicion);
+}
+.elemento-destacado:hover {
+  border-color:var(--indigo); background:rgba(99,102,241,.08);
+  box-shadow:0 0 8px rgba(99,102,241,.3);
+}
+.elemento-destacado.activo { border-color:var(--rosa); background:rgba(236,72,153,.08); }
+
+.tiempo-destacado {
+  font-family:var(--fuente-display); font-size:10px; font-weight:700;
+  color:var(--indigo); white-space:nowrap; min-width:36px;
+}
+.elemento-destacado.activo .tiempo-destacado { color:var(--rosa); }
+.etiqueta-destacado { font-size:11px; color:var(--texto-secundario); line-height:1.3; }
+.icono-reproducir {
+  margin-left:auto; color:var(--texto-apagado); font-size:10px;
+  transition:color var(--transicion), transform var(--transicion);
+}
+.elemento-destacado:hover .icono-reproducir { color:var(--indigo); transform:scale(1.2); }
+
+/* Capítulos */
+.lista-capitulos { display:flex; flex-direction:column; gap:6px; }
+.elemento-capitulo {
+  border:1px solid var(--borde); border-radius:var(--radio-sm);
+  background:var(--fondo-tarjeta); overflow:hidden; transition:border-color var(--transicion);
+}
+.elemento-capitulo:hover { border-color:var(--indigo); }
+.boton-capitulo {
+  width:100%; display:flex; align-items:center; gap:10px;
+  padding:10px 14px; background:none; border:none;
+  color:var(--texto-primario); cursor:pointer;
+  font-family:var(--fuente-cuerpo); font-size:13px; font-weight:500; text-align:left;
+  transition:background var(--transicion);
+}
+.boton-capitulo:hover { background:rgba(99,102,241,.06); }
+.numero-capitulo { font-family:var(--fuente-display); font-size:9px; font-weight:700; color:var(--texto-apagado); min-width:20px; }
+.flecha-capitulo { margin-left:auto; color:var(--texto-apagado); font-size:10px; transition:transform var(--transicion); }
+.elemento-capitulo.abierto .flecha-capitulo { transform:rotate(180deg); color:var(--indigo); }
+.elemento-capitulo.abierto { border-color:rgba(99,102,241,.4); }
+.cuerpo-capitulo { display:none; padding:0 14px 12px 44px; font-size:12px; color:var(--texto-secundario); line-height:1.7; }
+.elemento-capitulo.abierto .cuerpo-capitulo { display:block; }

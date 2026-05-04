@@ -1,0 +1,99 @@
+/* Encabezado de fase */
+.encabezado-fase {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 4px 10px;
+}
+.punto-fase   { width:8px; height:8px; border-radius:2px; flex-shrink:0; }
+.etiqueta-fase {
+  font-family: var(--fuente-display);
+  font-size: 9px; font-weight: 700; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--texto-secundario);
+}
+.linea-fase { flex:1; height:1px; background:linear-gradient(90deg,var(--borde) 0%,transparent 100%); }
+
+/* Área del mapa */
+.area-mapa { position: relative; margin: 0 auto; }
+.svg-mapa  { position:absolute; top:0; left:0; pointer-events:none; z-index:0; }
+.nodos-mapa { position:relative; z-index:1; }
+
+/* Nodo habilidad */
+nodo-habilidad {
+  position: absolute;
+  display: block;
+  cursor: pointer;
+  outline: none;
+}
+
+.caja-nodo {
+  width: 68px; height: 68px;
+  border: 1.5px solid var(--borde);
+  background: var(--fondo-tarjeta);
+  border-radius: var(--radio-sm);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 4px; position: relative; overflow: hidden;
+  transition: border-color var(--transicion), background var(--transicion),
+              box-shadow var(--transicion), transform var(--transicion);
+}
+.caja-nodo::before, .caja-nodo::after {
+  content:''; position:absolute; width:6px; height:6px;
+  border-color:inherit; border-style:solid;
+}
+.caja-nodo::before { top:4px; left:4px; border-width:1.5px 0 0 1.5px; }
+.caja-nodo::after  { bottom:4px; right:4px; border-width:0 1.5px 1.5px 0; }
+
+.icono-nodo {
+  font-family: var(--fuente-display);
+  font-size: 16px; font-weight: 900; letter-spacing:.05em; line-height:1;
+}
+.titulo-nodo {
+  font-size: 8px; font-weight:600; letter-spacing:.08em; text-transform:uppercase;
+  color: var(--texto-secundario); text-align:center; line-height:1.2;
+  max-width:56px; transition: color var(--transicion);
+}
+.indicador-nodo {
+  position:absolute; top:4px; right:4px;
+  width:5px; height:5px; border-radius:50%; background:var(--texto-apagado);
+}
+
+/* Estados */
+nodo-habilidad[data-estado="bloqueado"] .caja-nodo  { background:var(--fondo-superficie); opacity:.45; cursor:not-allowed; }
+nodo-habilidad[data-estado="bloqueado"] .icono-nodo { color:var(--texto-apagado); }
+
+nodo-habilidad[data-estado="desbloqueado"] .icono-nodo { color:var(--texto-secundario); }
+
+nodo-habilidad[data-estado="activo"] .caja-nodo   { border-color:var(--indigo); background:rgba(99,102,241,.08); }
+nodo-habilidad[data-estado="activo"] .icono-nodo  { color:var(--indigo); }
+nodo-habilidad[data-estado="activo"] .indicador-nodo { background:var(--indigo); }
+nodo-habilidad[data-estado="activo"] .titulo-nodo { color:var(--indigo); }
+
+nodo-habilidad[data-estado="completado"] .caja-nodo   { border-color:rgba(6,182,212,.6); background:rgba(6,182,212,.06); }
+nodo-habilidad[data-estado="completado"] .icono-nodo  { color:var(--cian); }
+nodo-habilidad[data-estado="completado"] .indicador-nodo { background:var(--cian); }
+
+/* Seleccionado */
+nodo-habilidad.seleccionado .caja-nodo {
+  border-color:var(--rosa) !important; background:rgba(236,72,153,.1) !important;
+  box-shadow: var(--brillo-rosa), inset 0 0 20px rgba(236,72,153,.05) !important;
+  transform: scale(1.06) !important;
+}
+nodo-habilidad.seleccionado .icono-nodo  { color:var(--rosa) !important; }
+nodo-habilidad.seleccionado .titulo-nodo { color:var(--rosa) !important; }
+
+/* Hover */
+nodo-habilidad:not([data-estado="bloqueado"]):hover .caja-nodo {
+  border-color:var(--indigo); box-shadow:var(--brillo-indigo);
+  transform:scale(1.04); background:rgba(99,102,241,.1);
+}
+nodo-habilidad:not([data-estado="bloqueado"]):hover .titulo-nodo { color:var(--texto-primario); }
+
+/* Fases 2 y 3 */
+nodo-habilidad[data-fase="fase-2"][data-estado="activo"] .caja-nodo { border-color:var(--rosa); background:rgba(236,72,153,.08); }
+nodo-habilidad[data-fase="fase-2"][data-estado="activo"] .icono-nodo { color:var(--rosa); }
+nodo-habilidad[data-fase="fase-3"][data-estado="activo"] .caja-nodo  { border-color:var(--cian); background:rgba(6,182,212,.08); }
+nodo-habilidad[data-fase="fase-3"][data-estado="activo"] .icono-nodo { color:var(--cian); }
+
+/* Conexiones SVG */
+.linea-conexion { stroke:var(--borde); stroke-width:1.5; fill:none; transition:stroke .3s; }
+.linea-conexion.activo    { stroke:rgba(99,102,241,.55); }
+.linea-conexion.completado { stroke:rgba(6,182,212,.45); }
